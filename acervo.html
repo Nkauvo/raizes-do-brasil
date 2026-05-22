@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acervo Cultural - Raízes do Brasil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://em-content.zobj.net/source/apple/285/hut_1f6d6.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit'], display: ['Space Grotesk'] }, colors: { terra: { 100: '#f5ebe0', 500: '#d4a373', 700: '#a98467', 900: '#6c584c' }, floresta: { 400: '#52796f', 700: '#354f52', 900: '#2f3e46' } } } } }
+    </script>
+</head>
+<body class="bg-[#faf9f6] text-floresta-900 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white shadow-sm border-b border-terra-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-display font-bold text-floresta-700 tracking-tight flex items-center gap-2 hover:opacity-80 transition">
+                <span class="text-terra-500">🌿</span> Raízes do Brasil
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="index.html" class="hover:text-terra-500 transition-colors">Início</a>
+                <a href="mapa.html" class="hover:text-terra-500 transition-colors">Mapa</a>
+                <a href="acervo.html" class="text-terra-500 border-b-2 border-terra-500">Acervo</a>
+                <a href="quiz.html" class="hover:text-terra-500 transition-colors">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-24 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-display font-bold text-floresta-900 mb-4">Acervo Cultural</h1>
+                <p class="text-lg text-gray-600 max-w-2xl">Mergulhe na história, tradições e línguas originárias. Uma biblioteca digital construída para preservação e estudo.</p>
+            </div>
+            <div class="w-full md:w-auto relative">
+                <input type="text" placeholder="Pesquisar etnia..." class="w-full md:w-72 px-6 py-3 rounded-full border border-gray-300 focus:outline-none focus:border-terra-500 shadow-sm pr-12">
+                <span class="absolute right-4 top-3 text-gray-400">🔍</span>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-terra-100 hover:shadow-2xl transition-all group">
+                <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&q=80&w=600" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" alt="Espaço para imagem Yanomami">
+                <div class="p-6">
+                    <span class="bg-terra-100 text-terra-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Norte do Brasil</span>
+                    <h3 class="text-2xl font-bold text-floresta-900 mt-4 mb-2">Povo Yanomami</h3>
+                    <p class="text-gray-600 mb-6 text-sm line-clamp-3">Povo de caçadores e agricultores da floresta amazônica. São conhecidos por seu vasto conhecimento botânico e complexo sistema xamânico.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <button class="flex items-center text-floresta-700 hover:text-terra-500 font-medium transition text-sm">
+                            <span class="text-xl mr-2">🔊</span> Ouvir Áudio
+                        </button>
+                        <a href="#" class="text-terra-500 hover:text-terra-700 font-bold text-sm">Ler História &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-terra-100 hover:shadow-2xl transition-all group">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" alt="Espaço para imagem Guarani">
+                <div class="p-6">
+                    <span class="bg-floresta-400/20 text-floresta-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Sul e Sudeste</span>
+                    <h3 class="text-2xl font-bold text-floresta-900 mt-4 mb-2">Povo Guarani</h3>
+                    <p class="text-gray-600 mb-6 text-sm line-clamp-3">Um dos povos mais populosos do Brasil, conhecidos pela busca da "Terra Sem Males" (Yvy Marãey) e profunda espiritualidade.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <button class="flex items-center text-floresta-700 hover:text-terra-500 font-medium transition text-sm">
+                            <span class="text-xl mr-2">🔊</span> Ouvir Áudio
+                        </button>
+                        <a href="#" class="text-terra-500 hover:text-terra-700 font-bold text-sm">Ler História &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-terra-100 hover:shadow-2xl transition-all group">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=600" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" alt="Espaço para imagem Pataxó">
+                <div class="p-6">
+                    <span class="bg-orange-100 text-orange-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Bahia / Nordeste</span>
+                    <h3 class="text-2xl font-bold text-floresta-900 mt-4 mb-2">Povo Pataxó</h3>
+                    <p class="text-gray-600 mb-6 text-sm line-clamp-3">Conhecidos por sua força de resistência cultural, pintura corporal rica em significados e celebração do Awê (festa sagrada).</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <button class="flex items-center text-floresta-700 hover:text-terra-500 font-medium transition text-sm">
+                            <span class="text-xl mr-2">🔊</span> Ouvir Áudio
+                        </button>
+                        <a href="#" class="text-terra-500 hover:text-terra-700 font-bold text-sm">Ler História &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            
+    </main>
+
+</body>
+</html>

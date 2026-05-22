@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interativo - Raízes do Brasil</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://em-content.zobj.net/source/apple/285/hut_1f6d6.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit'], display: ['Space Grotesk'] }, colors: { terra: { 100: '#f5ebe0', 500: '#d4a373', 700: '#a98467', 900: '#6c584c' }, floresta: { 400: '#52796f', 700: '#354f52', 900: '#2f3e46' } } } } }
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <style>
+        /* Ajuste para o Leaflet não sobrepor o menu do Tailwind */
+        .leaflet-container { font-family: 'Outfit', sans-serif; }
+        .leaflet-popup-content-wrapper { border-radius: 1rem; }
+        .leaflet-popup-content h3 { color: #2f3e46; font-weight: 800; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; margin-bottom: 0.2rem; }
+        .leaflet-popup-content p { color: #6c584c; font-size: 0.9rem; margin: 0; }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-floresta-900 font-sans antialiased h-screen overflow-hidden flex flex-col">
+
+    <nav class="w-full z-[1000] bg-white shadow-sm border-b border-terra-100 flex-shrink-0 relative">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-display font-bold text-floresta-700 tracking-tight flex items-center gap-2 hover:opacity-80 transition">
+                <span class="text-terra-500">🌿</span> Raízes do Brasil
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="index.html" class="hover:text-terra-500 transition-colors">Início</a>
+                <a href="mapa.html" class="text-terra-500 border-b-2 border-terra-500">Mapa</a>
+                <a href="acervo.html" class="hover:text-terra-500 transition-colors">Acervo</a>
+                <a href="quiz.html" class="hover:text-terra-500 transition-colors">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex-grow flex flex-col md:flex-row overflow-hidden relative z-0">
+        
+        <aside class="w-full md:w-1/3 lg:w-1/4 bg-white border-r border-terra-100 overflow-y-auto p-6 flex flex-col z-10 shadow-xl">
+            <h1 class="text-2xl font-display font-bold text-floresta-900 mb-2">Territórios</h1>
+            <p class="text-sm text-gray-500 mb-6">Selecione uma região para localizar no mapa interativo.</p>
+            
+            <div class="relative mb-6">
+                <input type="text" placeholder="Buscar território..." class="w-full bg-stone-100 px-4 py-2 text-sm rounded-lg border border-gray-200 focus:outline-none focus:border-terra-500">
+            </div>
+
+            <ul class="space-y-3 flex-grow">
+                <li>
+                    <button onclick="moverMapa('amazonia')" class="w-full text-left p-4 rounded-xl border border-terra-100 hover:bg-terra-100/50 hover:border-terra-500 transition-all focus:bg-terra-100 focus:border-terra-500">
+                        <h3 class="font-bold text-floresta-900">Amazônia Legal</h3>
+                        <p class="text-xs text-gray-500 mt-1">Norte do Brasil (Yanomami, Ticuna)</p>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="moverMapa('xingu')" class="w-full text-left p-4 rounded-xl border border-terra-100 hover:bg-terra-100/50 hover:border-terra-500 transition-all focus:bg-terra-100 focus:border-terra-500">
+                        <h3 class="font-bold text-floresta-900">Parque do Xingu</h3>
+                        <p class="text-xs text-gray-500 mt-1">Mato Grosso</p>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="moverMapa('javari')" class="w-full text-left p-4 rounded-xl border border-terra-100 hover:bg-terra-100/50 hover:border-terra-500 transition-all focus:bg-terra-100 focus:border-terra-500">
+                        <h3 class="font-bold text-floresta-900">Vale do Javari</h3>
+                        <p class="text-xs text-gray-500 mt-1">Amazonas (Povos Isolados)</p>
+                    </button>
+                </li>
+                <li>
+                    <button onclick="moverMapa('raposa')" class="w-full text-left p-4 rounded-xl border border-terra-100 hover:bg-terra-100/50 hover:border-terra-500 transition-all focus:bg-terra-100 focus:border-terra-500">
+                        <h3 class="font-bold text-floresta-900">Raposa Serra do Sol</h3>
+                        <p class="text-xs text-gray-500 mt-1">Roraima</p>
+                    </button>
+                </li>
+                 <li class="pt-4 border-t border-gray-100 mt-2">
+                    <button onclick="moverMapa('brasil')" class="w-full text-center py-3 bg-floresta-900 text-white rounded-xl font-bold shadow hover:bg-floresta-700 transition">
+                        Ver Todo o Brasil
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <main id="mapa-container" class="w-full md:w-2/3 lg:w-3/4 h-full relative">
+            </main>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <script>
+        // 1. Inicializa o mapa centralizado no Brasil
+        // Coordenadas: [Latitude, Longitude], Zoom
+        var map = L.map('mapa-container', {
+            zoomControl: false // Removemos o padrão para deixar o layout mais limpo
+        }).setView([-14.2350, -51.9253], 4);
+
+        // Adiciona os controles de zoom na posição inferior direita
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // 2. Adiciona os "Tiles" (as imagens do mapa) usando o OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Projeto Raízes do Brasil'
+        }).addTo(map);
+
+        // 3. Define as coordenadas e informações de cada região
+        var locacoes = {
+            'brasil': {
+                coords: [-14.2350, -51.9253],
+                zoom: 4
+            },
+            'amazonia': {
+                coords: [-3.4653, -62.2159],
+                zoom: 5,
+                titulo: "Amazônia Legal",
+                desc: "Região que concentra a maior parte da população indígena do país, incluindo povos como os Yanomami e Ticuna."
+            },
+            'xingu': {
+                coords: [-11.6035, -53.6775],
+                zoom: 7,
+                titulo: "Parque Indígena do Xingu",
+                desc: "Criado em 1961, é lar de 16 povos diferentes, como os Kuikuro, Kalapalo e Kamayurá, no Mato Grosso."
+            },
+            'javari': {
+                coords: [-4.8667, -71.8833],
+                zoom: 7,
+                titulo: "Vale do Javari",
+                desc: "Localizado no Amazonas, possui a maior concentração de povos indígenas isolados (sem contato) do mundo."
+            },
+            'raposa': {
+                coords: [4.2464, -60.0156],
+                zoom: 8,
+                titulo: "Raposa Serra do Sol",
+                desc: "Homologada em 2005 em Roraima, é área tradicional dos povos Macuxi, Wapichana, Ingarikó, Taurepang e Patamona."
+            }
+        };
+
+        // 4. Cria os marcadores (Pins) no mapa
+        var markers = {};
+        
+        // Loop para adicionar marcadores (exceto o do Brasil geral)
+        for (let key in locacoes) {
+            if (key !== 'brasil') {
+                let loc = locacoes[key];
+                // Cria o marcador
+                let marker = L.marker(loc.coords).addTo(map);
+                // Adiciona o balão de popup com estilo HTML
+                marker.bindPopup(`
+                    <div>
+                        <h3>${loc.titulo}</h3>
+                        <p>${loc.desc}</p>
+                    </div>
+                `);
+                markers[key] = marker;
+            }
+        }
+
+        // 5. Função que faz o mapa voar quando clica no botão do menu
+        function moverMapa(regiaoId) {
+            var destino = locacoes[regiaoId];
+            
+            // Faz o mapa animar até o local
+            map.flyTo(destino.coords, destino.zoom, {
+                duration: 1.5 // duração da animação em segundos
+            });
+
+            // Se não for a visão geral do Brasil, abre o balão de informação
+            if (regiaoId !== 'brasil') {
+                // Aguarda um pouquinho pra animação quase acabar e abre o popup
+                setTimeout(() => {
+                    markers[regiaoId].openPopup();
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

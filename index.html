@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raízes do Brasil - Valorização dos Povos Indígenas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://em-content.zobj.net/source/apple/285/hut_1f6d6.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        terra: { 100: '#f5ebe0', 500: '#d4a373', 700: '#a98467', 900: '#6c584c' },
+                        floresta: { 400: '#52796f', 700: '#354f52', 900: '#2f3e46' }
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 1s ease-out forwards',
+                        'reveal-left': 'revealLeft 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+                        'float': 'float 5s ease-in-out infinite',
+                        'spin-slow': 'spin 15s linear infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        revealLeft: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .parallax-bg { transition: transform 0.5s cubic-bezier(0,0,0,1); }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-floresta-900 font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 top-0 bg-white/80 backdrop-blur-lg border-b border-terra-100 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-display font-bold text-floresta-700 tracking-tight flex items-center gap-2 hover:scale-105 transition-transform">
+                <span class="text-terra-500 animate-pulse">🌿</span> Raízes do Brasil
+            </a>
+            <div class="hidden md:flex space-x-8 items-center font-medium">
+                <a href="#apresentacao" class="hover:text-terra-500 transition-colors">Propósito</a>
+                <a href="mapa.html" class="hover:text-terra-500 transition-colors">Mapa</a>
+                <a href="acervo.html" class="hover:text-terra-500 transition-colors">Acervo</a>
+                <a href="quiz.html" class="hover:text-terra-500 transition-colors">Quiz</a>
+                <a href="#pitch" class="bg-floresta-700 text-white px-6 py-2 rounded-full hover:bg-terra-500 transition-all hover:shadow-lg active:scale-95">Ver Pitch</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1518014522971-700d3d19f85c?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover scale-110 animate-float opacity-40" />
+            <div class="absolute inset-0 bg-gradient-to-b from-floresta-900/90 via-floresta-700/60 to-[#faf9f6]"></div>
+        </div>
+
+        <div class="absolute top-1/4 -right-20 w-96 h-96 border-[40px] border-terra-500/10 rounded-full animate-spin-slow"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto animate-fade-up">
+            <span class="inline-block bg-terra-500/20 text-terra-500 font-bold tracking-widest uppercase text-xs px-4 py-2 rounded-full mb-6 border border-terra-500/30">Inovação Social & Educação</span>
+            <h1 class="text-6xl md:text-8xl font-display font-bold text-white mb-8 leading-[0.9] tracking-tighter">
+                Tecnologia que <br><span class="text-terra-500">Honra a História</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-terra-100/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                Nossa solução digital une a precisão do software à riqueza das tradições indígenas brasileiras.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#apresentacao" class="group bg-terra-500 text-white font-bold py-5 px-10 rounded-2xl transition-all hover:bg-terra-700 hover:shadow-[0_20px_50px_rgba(212,163,115,0.4)] flex items-center">
+                    Explorar Solução
+                    <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+                <a href="#pitch" class="text-white hover:text-terra-500 font-bold py-5 px-10 transition-colors flex items-center gap-2">
+                    <span class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:border-terra-500 transition-all">▶</span>
+                    Assistir ao Pitch
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="apresentacao" class="py-32 px-6 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                
+                <div class="reveal relative">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-terra-100 rounded-full -z-10 animate-float"></div>
+                    <div class="relative rounded-[40px] overflow-hidden shadow-2xl group">
+                        <div class="absolute inset-0 bg-floresta-900/40 group-hover:opacity-0 transition-opacity duration-700 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&q=80&w=1200" class="w-full h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110" alt="Sua Solução">
+                    </div>
+                </div>
+
+                <div class="reveal space-y-10">
+                    <div class="inline-block h-1 w-20 bg-terra-500 mb-4"></div>
+                    <h2 class="text-5xl font-display font-bold text-floresta-900 leading-tight">A Tecnologia como Ponte de Valorização</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed font-light">
+                        A nossa plataforma Raízes do Brasil nasce para resolver a falta de representatividade digital. Transformamos dados históricos em experiências interativas que educam e encantam.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-8 pt-6">
+                        <div class="p-6 bg-stone-50 rounded-3xl border border-terra-100 hover:border-terra-500 transition-colors">
+                            <span class="text-3xl mb-4 block">🎯</span>
+                            <h4 class="font-bold text-floresta-900 text-lg mb-2">Engajamento Real</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">Quiz gamificado para prender a atenção de estudantes e jovens escolas.</p>
+                        </div>
+                        <div class="p-6 bg-stone-50 rounded-3xl border border-terra-100 hover:border-terra-500 transition-colors">
+                            <span class="text-3xl mb-4 block">🛡️</span>
+                            <h4 class="font-bold text-floresta-900 text-lg mb-2">Preservação Ativa</h4>
+                            <p class="text-sm text-gray-500 leading-relaxed">Uso de áudios e textos para manter vivas as línguas originárias no meio digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucao" class="py-32 px-6 bg-stone-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-floresta-900 mb-6">A Solução na Prática</h2>
+                <p class="text-gray-600 text-xl max-w-2xl mx-auto font-light">Explore os pilares fundamentais da nossa plataforma educativa clicando nas imagens abaixo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="mapa.html" class="reveal group relative h-96 rounded-3xl overflow-hidden shadow-lg cursor-pointer block">
+                    <img src="https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-floresta-900/80 to-transparent flex items-end p-8">
+                        <h4 class="text-white font-bold text-xl">Mapa de Territórios</h4>
+                    </div>
+                </a>
+                
+                <a href="acervo.html" class="reveal group relative h-[500px] -mt-8 rounded-3xl overflow-hidden shadow-2xl z-10 cursor-pointer block">
+                    <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-terra-900/80 to-transparent flex items-end p-8">
+                        <h4 class="text-white font-bold text-2xl">Acervo de Vozes</h4>
+                    </div>
+                </a>
+                
+                <a href="quiz.html" class="reveal group relative h-96 rounded-3xl overflow-hidden shadow-lg cursor-pointer block">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-floresta-900/80 to-transparent flex items-end p-8">
+                        <h4 class="text-white font-bold text-xl">Desafio Quiz</h4>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pitch" class="py-32 px-6 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-16 items-center">
+                
+                <div class="lg:col-span-7 reveal">
+                    <div class="relative bg-stone-900 rounded-[40px] p-4 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]">
+                        <div class="relative w-full overflow-hidden rounded-[30px] pt-[56.25%]">
+                            <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/g7--bV4MiTY?si=ntbVumT68WOR7rRb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-terra-500 font-bold uppercase text-sm tracking-widest block mb-4">Apresentação do Squad</span>
+                    <h2 class="text-5xl font-display font-bold text-floresta-900 mb-8 leading-tight">Nosso Vídeo de Pitch</h2>
+                    <p class="text-gray-600 text-lg mb-10 leading-relaxed font-light">
+                        Acompanhe a contextualização completa do nosso projeto, a defesa da solução e a demonstração das funcionalidades reais no protótipo.
+                    </p>
+                    <a href="https://www.figma.com/proto/X0O759ra2eiVYWk9aH0hoQ/Povos-indigenas?node-id=0-1&t=dgxhIAOR8Y0BxOUn-1" target="_blank" class="inline-flex items-center gap-4 bg-floresta-900 text-white font-bold py-5 px-10 rounded-2xl hover:bg-terra-500 transition-all hover:scale-105 active:scale-95 shadow-xl">
+                        Acessar Figma Protótipo
+                        <span class="text-xl">➔</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-floresta-900 py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-3xl font-display font-bold text-white tracking-tighter">
+                🌿 Raízes do Brasil
+            </div>
+            <div class="text-floresta-400 text-sm text-center md:text-right font-light leading-loose">
+                Projeto desenvolvido para valorização cultural e inclusão tecnológica.<br>
+                &copy; 2026 Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

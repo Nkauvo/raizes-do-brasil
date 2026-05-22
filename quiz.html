@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Educativo - Raízes do Brasil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://em-content.zobj.net/source/apple/285/hut_1f6d6.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit'], display: ['Space Grotesk'] }, colors: { terra: { 100: '#f5ebe0', 500: '#d4a373', 700: '#a98467', 900: '#6c584c' }, floresta: { 400: '#52796f', 700: '#354f52', 900: '#2f3e46' } } } } }
+    </script>
+</head>
+<body class="bg-floresta-900 text-white font-sans antialiased min-h-screen flex flex-col">
+
+    <nav class="fixed w-full z-50 top-0 bg-floresta-900/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-display font-bold text-white tracking-tight flex items-center gap-2 hover:opacity-80 transition">
+                <span class="text-terra-500">🌿</span> Raízes do Brasil
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="index.html" class="text-gray-300 hover:text-white transition-colors">Início</a>
+                <a href="mapa.html" class="text-gray-300 hover:text-white transition-colors">Mapa</a>
+                <a href="acervo.html" class="text-gray-300 hover:text-white transition-colors">Acervo</a>
+                <a href="quiz.html" class="text-terra-500 border-b-2 border-terra-500">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-32 pb-24 px-6 max-w-4xl mx-auto w-full flex flex-col justify-center" id="quiz-container">
+        
+        <div id="quiz-header" class="text-center mb-10 w-full">
+            <div class="flex justify-between items-center text-sm font-bold text-terra-500 mb-6 uppercase tracking-widest">
+                <span id="question-count">Questão 1 de 10</span>
+                <span id="score-display">Pontuação: 0</span>
+            </div>
+            <div class="w-full bg-white/10 rounded-full h-2.5 mb-8">
+                <div id="progress-bar" class="bg-terra-500 h-2.5 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <h1 id="question-text" class="text-3xl md:text-5xl font-display font-bold mb-8 leading-tight">
+                Carregando pergunta...
+            </h1>
+        </div>
+
+        <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+            </div>
+
+    </main>
+
+    <main id="result-container" class="hidden flex-grow pt-32 pb-24 px-6 max-w-4xl mx-auto w-full flex flex-col items-center justify-center text-center">
+        <div class="text-7xl mb-6">🏆</div>
+        <h1 class="text-5xl font-display font-bold mb-4">Quiz Finalizado!</h1>
+        <p class="text-2xl text-floresta-400 mb-8">Você acertou <span id="final-score" class="text-terra-500 font-bold text-4xl">0</span> de 10 perguntas.</p>
+        <p id="result-message" class="text-lg text-gray-300 mb-10 max-w-lg"></p>
+        <div class="flex gap-4">
+            <button onclick="restartQuiz()" class="bg-terra-500 hover:bg-terra-700 text-white font-bold py-4 px-8 rounded-full transition-all shadow-xl">Jogar Novamente</button>
+            <a href="acervo.html" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold py-4 px-8 rounded-full transition-all">Estudar no Acervo</a>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                question: "Qual o maior povo indígena do Brasil atualmente, em número populacional?",
+                options: ["Yanomami", "Guarani", "Ticuna", "Pataxó"],
+                answer: 2 // Ticuna (índice 2)
+            },
+            {
+                question: "Qual órgão do governo federal é responsável por proteger os direitos e terras indígenas no Brasil?",
+                options: ["IBAMA", "FUNAI", "INCRA", "Ministério da Educação"],
+                answer: 1
+            },
+            {
+                question: "A língua Tupi-Guarani influenciou muito o português do Brasil. Qual destas palavras tem origem indígena?",
+                options: ["Caderno", "Abacaxi", "Computador", "Xícara"],
+                answer: 1
+            },
+            {
+                question: "Quem foi o primeiro indígena a ser eleito deputado federal na história do Brasil?",
+                options: ["Cacique Raoni", "Ailton Krenak", "Mário Juruna", "Sônia Guajajara"],
+                answer: 2
+            },
+            {
+                question: "Qual é o bioma brasileiro que concentra a maior parte da população indígena e de terras demarcadas?",
+                options: ["Caatinga", "Mata Atlântica", "Cerrado", "Amazônia"],
+                answer: 3
+            },
+            {
+                question: "O Parque Indígena do Xingu, uma das mais importantes reservas do mundo, fica em qual estado?",
+                options: ["Amazonas", "Mato Grosso", "Roraima", "Pará"],
+                answer: 1
+            },
+            {
+                question: "Qual o principal objetivo da demarcação de uma Terra Indígena (TI)?",
+                options: ["Construir rodovias", "Garantir a sobrevivência física e cultural dos povos", "Explorar minérios", "Criar pontos turísticos urbanos"],
+                answer: 1
+            },
+            {
+                question: "Qual líder e pensador indígena escreveu o livro 'Ideias para Adiar o Fim do Mundo' e entrou para a Academia Brasileira de Letras?",
+                options: ["Ailton Krenak", "Davi Kopenawa", "Raoni Metuktire", "Galdino Pataxó"],
+                answer: 0
+            },
+            {
+                question: "Qual destas NÃO é uma etnia indígena nativa do Brasil?",
+                options: ["Kaingang", "Tupinambá", "Inuit", "Munduruku"],
+                answer: 2 // Inuit são do ártico
+            },
+            {
+                question: "O que se celebra no Brasil no dia 19 de Abril?",
+                options: ["Dia da Independência", "Dia da Amazônia", "Dia dos Povos Indígenas", "Dia do Meio Ambiente"],
+                answer: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const questionCount = document.getElementById('question-count');
+        const scoreDisplay = document.getElementById('score-display');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+
+        function loadQuestion() {
+            const currentQuestion = questions[currentQuestionIndex];
+            questionText.innerText = currentQuestion.question;
+            questionCount.innerText = `Questão ${currentQuestionIndex + 1} de ${questions.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            
+            optionsContainer.innerHTML = '';
+            
+            const letras = ['A', 'B', 'C', 'D'];
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = "bg-white/10 hover:bg-white/20 border border-white/20 rounded-2xl p-6 text-left transition-all hover:-translate-y-1 hover:shadow-lg focus:outline-none";
+                button.innerHTML = `<span class="font-bold text-terra-500 mr-2">${letras[index]}.</span> ${option}`;
+                button.onclick = () => checkAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, buttonElement) {
+            const currentQuestion = questions[currentQuestionIndex];
+            const allButtons = optionsContainer.querySelectorAll('button');
+            
+            // Desabilita botões após clique
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === currentQuestion.answer) {
+                buttonElement.classList.add('bg-green-600/40', 'border-green-500');
+                score++;
+                scoreDisplay.innerText = `Pontuação: ${score * 10}`;
+            } else {
+                buttonElement.classList.add('bg-red-600/40', 'border-red-500');
+                allButtons[currentQuestion.answer].classList.add('bg-green-600/40', 'border-green-500');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500); // Avança após 1.5 segundos
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            
+            document.getElementById('final-score').innerText = score;
+            const resultMsg = document.getElementById('result-message');
+            
+            if (score === 10) resultMsg.innerText = "Perfeito! Você tem um conhecimento incrível sobre as raízes do nosso país.";
+            else if (score >= 7) resultMsg.innerText = "Muito bom! Você conhece bastante sobre a diversidade indígena brasileira.";
+            else if (score >= 4) resultMsg.innerText = "Bom esforço! Que tal visitar nosso acervo para aprender um pouco mais?";
+            else resultMsg.innerText = "O aprendizado é um caminho contínuo. Use nossa plataforma para descobrir a riqueza dos povos originários!";
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreDisplay.innerText = "Pontuação: 0";
+            quizContainer.classList.remove('hidden');
+            resultContainer.classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Inicia o Quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
